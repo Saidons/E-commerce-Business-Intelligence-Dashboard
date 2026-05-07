@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Analytics Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-chart-line"></i>
+                <span class="brand">EcomAnalytics</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="sales">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Sales Analytics</span>
+                </a>
+                <a href="#" class="nav-item" data-page="revenue">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>Revenue</span>
+                </a>
+                <a href="#" class="nav-item" data-page="customers">
+                    <i class="fas fa-users"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="#" class="nav-item" data-page="products">
+                    <i class="fas fa-box"></i>
+                    <span>Products</span>
+                </a>
+                <a href="#" class="nav-item" data-page="inventory">
+                    <i class="fas fa-warehouse"></i>
+                    <span>Inventory</span>
+                </a>
+                <a href="#" class="nav-item" data-page="marketing">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Marketing</span>
+                </a>
+                <a href="#" class="nav-item" data-page="reports">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="#" class="nav-item" data-page="orders">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Orders</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggle" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search analytics...">
+                    </div>
+                </div>
+                <div class="navbar-right">
+                    <div class="current-time" id="currentTime"></div>
+                    <button id="helpBtn" class="help-btn">
+                        <i class="fas fa-question-circle"></i>
+                        Help
+                    </button>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-profile" id="profileButton">
+                        <img src="assets/images/avatar.svg" alt="User" class="user-avatar" id="profileAvatar">
+                        <span>John Doe</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content" id="dashboardContent">
+                <!-- Filters -->
+                <div class="filters-section" id="filtersSection">
+                    <div class="filter-group">
+                        <label>Date Range:</label>
+                        <select id="dateRange">
+                            <option value="7d">Last 7 days</option>
+                            <option value="30d" selected>Last 30 days</option>
+                            <option value="90d">Last 90 days</option>
+                            <option value="1y">Last year</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Region:</label>
+                        <select id="regionFilter">
+                            <option value="all" selected>All Regions</option>
+                            <option value="us">United States</option>
+                            <option value="eu">Europe</option>
+                            <option value="asia">Asia</option>
+                            <option value="india">India</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Category:</label>
+                        <select id="categoryFilter">
+                            <option value="all" selected>All Categories</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="books">Books</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid" id="kpiGrid">
+                    <!-- KPI cards will be inserted here -->
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Revenue Trend</h3>
+                                <div class="chart-actions">
+                                    <button class="chart-expand"><i class="fas fa-expand"></i></button>
+                                </div>
+                            </div>
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Sales by Category</h3>
+                                <div class="chart-actions">
+                                    <button class="chart-expand"><i class="fas fa-expand"></i></button>
+                                </div>
+                            </div>
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Traffic Sources</h3>
+                                <div class="chart-actions">
+                                    <button class="chart-expand"><i class="fas fa-expand"></i></button>
+                                </div>
+                            </div>
+                            <canvas id="trafficChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Customer Retention</h3>
+                                <div class="chart-actions">
+                                    <button class="chart-expand"><i class="fas fa-expand"></i></button>
+                                </div>
+                            </div>
+                            <canvas id="retentionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Table -->
+                <div class="table-section">
+                    <div class="table-card">
+                        <div class="table-header">
+                            <h3>Recent Orders</h3>
+                            <div class="table-actions">
+                                <input type="text" placeholder="Search orders..." id="tableSearch">
+                                <select id="tableSort">
+                                    <option value="date">Sort by Date</option>
+                                    <option value="revenue">Sort by Revenue</option>
+                                    <option value="status">Sort by Status</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table id="ordersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Revenue</th>
+                                        <th>Region</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Table rows will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="table-pagination">
+                            <button id="prevPage"><i class="fas fa-chevron-left"></i></button>
+                            <span id="pageInfo">Page 1 of 5</span>
+                            <button id="nextPage"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="insights-section">
+                    <div class="insights-card">
+                        <div class="insights-header">
+                            <h3><i class="fas fa-brain"></i> AI Insights</h3>
+                        </div>
+                        <div class="insights-list" id="insightsList">
+                            <!-- Insights will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-entry-section">
+                    <div class="data-entry-card">
+                        <div class="data-entry-header">
+                            <h3><i class="fas fa-plus-circle"></i> Quick Add Order</h3>
+                            <p>Enter a new order and export the current orders as an Excel file.</p>
+                        </div>
+                        <form id="orderForm" class="order-form">
+                            <div class="form-grid">
+                                <label>
+                                    Order ID
+                                    <input id="orderIdInput" type="text" placeholder="ORD-101" required>
+                                </label>
+                                <label>
+                                    Customer Type
+                                    <select id="customerTypeSelect">
+                                        <option value="existing">Existing Customer</option>
+                                        <option value="new">New Customer</option>
+                                    </select>
+                                </label>
+                                <label class="existing-customer-field">
+                                    Select Customer
+                                    <select id="existingCustomerSelect"></select>
+                                </label>
+                                <label class="new-customer-field" style="display:none;">
+                                    Customer Name
+                                    <input id="customerInput" type="text" placeholder="Jane Doe">
+                                </label>
+                                <label>
+                                    Product
+                                    <select id="productSelect"></select>
+                                </label>
+                                <label>
+                                    Date
+                                    <input id="dateInput" type="date" required>
+                                </label>
+                                <label>
+                                    Status
+                                    <select id="statusInput">
+                                        <option value="completed">Completed</option>
+                                        <option value="pending">Pending</option>
+                                        <option value="cancelled">Cancelled</option>
+                                    </select>
+                                </label>
+                                <label>
+                                    Revenue
+                                    <input id="revenueInput" type="number" step="0.01" min="0" placeholder="₹199.99" required>
+                                </label>
+                                <label>
+                                    Region
+                                    <select id="regionInput">
+                                        <option value="US">US</option>
+                                        <option value="EU">EU</option>
+                                        <option value="Asia">Asia</option>
+                                        <option value="India">India</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="settings-btn">
+                                    <i class="fas fa-plus"></i> Add Order
+                                </button>
+                                <button type="button" id="downloadXlsBtn" class="settings-btn secondary">
+                                    <i class="fas fa-file-excel"></i> Download XLS
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sales Analytics Page -->
+            <div class="page-content" id="salesPage" style="display: none;">
+                <div class="page-header">
+                    <h1><i class="fas fa-chart-bar"></i> Sales Analytics</h1>
+                </div>
+                <div class="dashboard-content">
+                    <div class="chart-container">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Sales Performance</h3>
+                            </div>
+                            <canvas id="salesPerformanceChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Monthly Sales Comparison</h3>
+                            </div>
+                            <canvas id="monthlySalesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue Page -->
+            <div class="page-content" id="revenuePage" style="display: none;">
+                <div class="page-header">
+                    <h1><i class="fas fa-dollar-sign"></i> Revenue Analysis</h1>
+                </div>
+                <div class="dashboard-content">
+                    <div class="chart-container">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Revenue by Region</h3>
+                            </div>
+                            <canvas id="revenueRegionChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Profit Margin Trend</h3>
+                            </div>
+                            <canvas id="profitMarginChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers Page -->
+            <div class="page-content" id="customersPage" style="display: none;">
+                <div class="page-header">
+                    <h1><i class="fas fa-users"></i> Customers</h1>
+                </div>
+                <div class="dashboard-content">
+                    <div class="table-section">
+                        <div class="table-card">
+                            <div class="table-header">
+                                <h3>Customer Database</h3>
+                                <div class="table-actions">
+                                    <input type="text" placeholder="Search customers..." id="customersSearch">
+                                </div>
+                            </div>
+                            <div class="table-container">
+                                <table id="customersTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Customer Name</th>
+                                            <th>Country</th>
+                                            <th>Lifetime Value</th>
+                                            <th>Retention Score</th>
+                                            <th>Purchases</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Customer rows will be inserted here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Page -->
+            <div class="page-content" id="productsPage" style="display: none;">
+                <div class="page-header">
+                    <h1><i class="fas fa-box"></i> Products</h1>
+                </div>
+                <div class="dashboard-content">
+                    <div class="data-entry-section">
+                        <div class="data-entry-card">
+                            <div class="data-entry-header">
+                                <h3><i class="fas fa-plus-circle"></i> Product Management</h3>
+                                <p>Add new products or update existing product details in one place.</p>
+                            </div>
+                            <form id="productForm" class="order-form">
+                                <div class="form-grid">
+                                    <label>
+                                        Product Name
+                                        <input id="productNameInput" type="text" placeholder="Wireless Headphones" required>
+                                    </label>
+                                    <label>
+                                        Category
+                                        <input id="productCategoryInput" type="text" placeholder="Electronics" required>
+                                    </label>
+                                    <label>
+                                        Stock
+                                        <input id="productStockInput" type="number" min="0" value="0" required>
+                                    </label>
+                                    <label>
+                                        Sales
+                                        <input id="productSalesInput" type="number" min="0" value="0" required>
+                                    </label>
+                                    <label>
+                                        Price
+                                        <input id="productPriceInput" type="number" step="0.01" min="0" value="0.00" required>
+                                    </label>
+                                    <label>
+                                        Return Rate
+                                        <input id="productReturnRateInput" type="number" step="0.01" min="0" max="1" value="0.00" required>
+                                    </label>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" id="saveProductBtn" class="settings-btn" data-mode="add">
+                                        <i class="fas fa-plus"></i> Add Product
+                                    </button>
+                                    <button type="button" id="cancelProductEditBtn" class="settings-btn secondary" style="display: none;">
+                                        <i class="fas fa-ban"></i> Cancel
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="table-section">
+                        <div class="table-card">
+                            <div class="table-header">
+                                <h3>Product Inventory</h3>
+                                <div class="table-actions">
+                                    <input type="text" placeholder="Search products..." id="productsSearch">
+                                </div>
+                            </div>
+                            <div class="table-container">
+                                <table id="productsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Product Name</th>
+                                            <th>Category</th>
+                                            <th>Stock</th>
+                                            <th>Sales</th>
+                                            <th>Price</th>
+                                            <th>Return Rate</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Product rows will be inserted here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inventory Page -->
+            <div class="page-content" id="inventoryPage" style="display: none;">
+                <div class="page-header">
+                    <h1><i class="fas fa-warehouse"></i> Inventory Management</h1>
+                </div>
+                <div class="dashboard-content">
+                    <div class="chart-container">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Stock Levels by Category</h3>
+                            </div>
+                            <canvas id="inventoryChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="inventory-alerts">
+                        <div class="alert-card">
+                            <h4>Low Stock Items</h4>
+                            <div id="lowStockList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Marketing Page -->
+            <div class="page-content" id="marketingPage" style="display: none;">
+                <div class="page-header">
+                    <h1><i class="fas fa-bullhorn"></i> Marketing Campaigns</h1>
+                </div>
+                <div class="dashboard-content">
+                    <div class="chart-container">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Campaign ROI</h3>
+                            </div>
+                            <canvas id="campaignROIChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="table-section">
+                        <div class="table-card">
+                            <div class="table-header">
+                                <h3>Campaign Performance</h3>
+                            </div>
+                            <div class="table-container">
+                                <table id="marketingTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Campaign Source</th>
+                                            <th>Traffic</th>
+                                            <th>Conversions</th>
+                                            <th>ROI</th>
+                                            <th>Revenue</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Marketing rows will be inserted here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Page -->
+            <div class="page-content" id="reportsPage" style="display: none;">
+                <div class="page-header">
+                    <h1><i class="fas fa-file-alt"></i> Reports</h1>
+                </div>
+                <div class="dashboard-content">
+                    <div class="reports-grid" id="reportsGrid">
+                        <div class="report-card">
+                            <div class="report-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Sales Report</h3>
+                            <p>Detailed sales performance analysis</p>
+                            <button class="report-btn">Download</button>
+                        </div>
+                        <div class="report-card">
+                            <div class="report-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>Customer Report</h3>
+                            <p>Customer metrics and analytics</p>
+                            <button class="report-btn">Download</button>
+                        </div>
+                        <div class="report-card">
+                            <div class="report-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <h3>Inventory Report</h3>
+                            <p>Stock levels and movement analysis</p>
+                            <button class="report-btn">Download</button>
+                        </div>
+                        <div class="report-card">
+                            <div class="report-icon">
+                                <i class="fas fa-bullhorn"></i>
+                            </div>
+                            <h3>Marketing Report</h3>
+                            <p>Campaign performance and ROI</p>
+                            <button class="report-btn">Download</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Page -->
+            <div class="page-content" id="helpPage" style="display: none;">
+                <div class="page-header">
+                    <h1><i class="fas fa-question-circle"></i> Help</h1>
+                </div>
+                <div class="dashboard-content">
+                    <div class="help-card">
+                        <h3>Website Sections Explained</h3>
+                        <div class="help-list">
+                            <div class="help-item">
+                                <h4>Dashboard</h4>
+                                <p>Quick overview of performance metrics, recent orders, and key trends for fast decision-making.</p>
+                            </div>
+                            <div class="help-item">
+                                <h4>Sales Analytics</h4>
+                                <p>Visualize sales performance across time and compare product categories to spot growth opportunities.</p>
+                            </div>
+                            <div class="help-item">
+                                <h4>Revenue</h4>
+                                <p>Review revenue distribution by region and profit margins to identify your most valuable markets.</p>
+                            </div>
+                            <div class="help-item">
+                                <h4>Customers</h4>
+                                <p>Manage customer data, lifetime value, retention, and track who is driving the business.</p>
+                            </div>
+                            <div class="help-item">
+                                <h4>Products</h4>
+                                <p>View inventory details, adjust stock, and update product pricing or return rate information.</p>
+                            </div>
+                            <div class="help-item">
+                                <h4>Inventory</h4>
+                                <p>Watch current stock levels by category and spot low-stock products before they run out.</p>
+                            </div>
+                            <div class="help-item">
+                                <h4>Marketing</h4>
+                                <p>Analyze campaign ROI and traffic sources to optimize your advertising spend.</p>
+                            </div>
+                            <div class="help-item">
+                                <h4>Reports</h4>
+                                <p>Download detailed reports directly for sales, customers, inventory, and marketing performance.</p>
+                            </div>
+                            <div class="help-item">
+                                <h4>Orders</h4>
+                                <p>Track every order, edit order status, and update order details in one centralized list.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div class="page-content" id="profilePage" style="display: none;">
+                <div class="page-header">
+                    <h1><i class="fas fa-user"></i> Profile</h1>
+                </div>
+                <div class="dashboard-content">
+                    <div class="profile-card">
+                        <div class="profile-photo-panel">
+                            <img id="profileImagePreview" src="assets/images/avatar.svg" alt="Profile Photo">
+                            <label class="upload-photo-btn">
+                                <i class="fas fa-upload"></i>
+                                Upload Profile Photo
+                                <input type="file" id="profilePhotoInput" accept="image/*" hidden>
+                            </label>
+                        </div>
+                        <form id="profileForm" class="profile-form">
+                            <div class="form-grid">
+                                <label>
+                                    Full Name
+                                    <input id="profileNameInput" type="text" required>
+                                </label>
+                                <label>
+                                    Email Address
+                                    <input id="profileEmailInput" type="email" required>
+                                </label>
+                                <label>
+                                    Role
+                                    <input id="profileTitleInput" type="text" required>
+                                </label>
+                                <label>
+                                    Company
+                                    <input id="profileCompanyInput" type="text" required>
+                                </label>
+                                <label>
+                                    Phone
+                                    <input id="profilePhoneInput" type="text" required>
+                                </label>
+                                <label>
+                                    Country
+                                    <input id="profileCountryInput" type="text" required>
+                                </label>
+                                <label class="full-width">
+                                    About Me
+                                    <textarea id="profileBioInput" rows="4"></textarea>
+                                </label>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="settings-btn">
+                                    <i class="fas fa-save"></i> Save Profile
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Page -->
+            <div class="page-content" id="ordersPage" style="display: none;">
+                <div class="page-header">
+                    <h1><i class="fas fa-shopping-cart"></i> Orders</h1>
+                </div>
+                <div class="dashboard-content">
+                    <div class="data-entry-section" id="orderEditSection" style="display: none;">
+                        <div class="data-entry-card">
+                            <div class="data-entry-header">
+                                <h3><i class="fas fa-edit"></i> Update Order</h3>
+                                <p>Edit the selected order details and save changes.</p>
+                            </div>
+                            <form id="orderEditForm" class="order-form">
+                                <div class="form-grid">
+                                    <label>
+                                        Order ID
+                                        <input id="orderEditIdInput" type="text" readonly>
+                                    </label>
+                                    <label>
+                                        Customer
+                                        <input id="orderEditCustomerInput" type="text" required>
+                                    </label>
+                                    <label>
+                                        Product
+                                        <select id="orderEditProductSelect"></select>
+                                    </label>
+                                    <label>
+                                        Date
+                                        <input id="orderEditDateInput" type="date" required>
+                                    </label>
+                                    <label>
+                                        Status
+                                        <select id="orderEditStatusInput">
+                                            <option value="completed">Completed</option>
+                                            <option value="pending">Pending</option>
+                                            <option value="cancelled">Cancelled</option>
+                                        </select>
+                                    </label>
+                                    <label>
+                                        Revenue
+                                        <input id="orderEditRevenueInput" type="number" step="0.01" min="0" required>
+                                    </label>
+                                    <label>
+                                        Region
+                                        <select id="orderEditRegionInput">
+                                            <option value="US">US</option>
+                                            <option value="EU">EU</option>
+                                            <option value="Asia">Asia</option>
+                                            <option value="India">India</option>
+                                        </select>
+                                    </label>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" id="saveOrderUpdateBtn" class="settings-btn">
+                                        <i class="fas fa-save"></i> Save Order
+                                    </button>
+                                    <button type="button" id="cancelOrderEditBtn" class="settings-btn secondary">
+                                        <i class="fas fa-ban"></i> Cancel
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="table-section">
+                        <div class="table-card">
+                            <div class="table-header">
+                                <h3>All Orders</h3>
+                                <div class="table-actions">
+                                    <input type="text" placeholder="Search orders..." id="allOrdersSearch">
+                                    <select id="orderStatusFilter">
+                                        <option value="all">All Status</option>
+                                        <option value="completed">Completed</option>
+                                        <option value="pending">Pending</option>
+                                        <option value="cancelled">Cancelled</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="table-container">
+                                <table id="allOrdersTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Customer</th>
+                                            <th>Product</th>
+                                            <th>Date</th>
+                                            <th>Status</th>
+                                            <th>Revenue</th>
+                                            <th>Region</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Order rows will be inserted here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="table-pagination">
+                                <button id="allOrdersPrevPage"><i class="fas fa-chevron-left"></i></button>
+                                <span id="allOrdersPageInfo">Page 1 of 5</span>
+                                <button id="allOrdersNextPage"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page-content" id="settingsPage" style="display: none;">
+                <div class="page-header">
+                    <h1><i class="fas fa-cog"></i> Settings</h1>
+                </div>
+                <div class="dashboard-content">
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3>Display Settings</h3>
+                            <div class="settings-item">
+                                <label>Theme</label>
+                                <select id="themeSelect">
+                                    <option value="light">Light</option>
+                                    <option value="dark">Dark</option>
+                                    <option value="auto">Auto</option>
+                                </select>
+                            </div>
+                            <div class="settings-item">
+                                <label>
+                                    <input type="checkbox" id="animationsToggle" checked>
+                                    Enable Animations
+                                </label>
+                            </div>
+                        </div>
+                        <div class="settings-card">
+                            <h3>Notification Settings</h3>
+                            <div class="settings-item">
+                                <label>
+                                    <input type="checkbox" id="notificationsToggle" checked>
+                                    Enable Notifications
+                                </label>
+                            </div>
+                            <div class="settings-item">
+                                <label>
+                                    <input type="checkbox" id="soundToggle" checked>
+                                    Sound Effects
+                                </label>
+                            </div>
+                        </div>
+                        <div class="settings-card">
+                            <h3>Data Management</h3>
+                            <button id="exportDataBtn" class="settings-btn">
+                                <i class="fas fa-download"></i> Export Data
+                            </button>
+                            <button id="resetDataBtn" class="settings-btn danger">
+                                <i class="fas fa-redo"></i> Reset Dashboard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notifications Container -->
+    <div class="notifications-container" id="notifications"></div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/table.js"></script>
+    <script src="js/pages.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
